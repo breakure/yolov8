@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>图片检测测试</h2>
+    <input type="file" id="imageInput" accept="image/*">
+    <button onclick="upload()">上传并检测</button>
+    <pre id="result"></pre>
+
+    <script>
+    async function upload() {
+        const file = document.getElementById('imageInput').files[0];
+        if (!file) return alert('请选择图片');
+        
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        const res = await fetch('http://127.0.0.1:8000/detect', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await res.json();
+        document.getElementById('result').textContent = 
+            JSON.stringify(data, null, 2);
+    }
+    </script>
+</body>
+</html>
